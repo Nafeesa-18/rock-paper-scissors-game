@@ -1,0 +1,43 @@
+import random
+
+choices = ["rock", "paper", "scissors"]
+user_history = []
+
+def predict_user_move():
+    if not user_history:
+        return random.choice(choices)
+    return max(set(user_history), key=user_history.count)
+
+def counter_move(move):
+    if move == "rock":
+        return "paper"
+    elif move == "paper":
+        return "scissors"
+    else:
+        return "rock"
+
+while True:
+    user = input("Enter rock, paper, or scissors (or 'exit'): ").lower()
+
+    if user == "exit":
+        break
+
+    if user not in choices:
+        print("Invalid choice!")
+        continue
+
+    user_history.append(user)
+
+    predicted = predict_user_move()
+    computer = counter_move(predicted)
+
+    print("Computer chose:", computer)
+
+    if user == computer:
+        print("Tie!")
+    elif (user == "rock" and computer == "scissors") or \
+         (user == "paper" and computer == "rock") or \
+         (user == "scissors" and computer == "paper"):
+        print("You win!")
+    else:
+        print("Computer wins!")
